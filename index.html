@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJSU Coffee Lab</title>
+<meta name="description" content="Hands-on coffee science workshops and the CHE 1 Design of Coffee course at San José State University.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16100c);--ink:light-dark(#22160f,#f3ebe2);--soft:light-dark(#6a5a4e,#c4b6a8);
+--esp:#2a1a12;--esp2:#3b2619;--blue:#2f4b7c;--blue2:light-dark(#2f4b7c,#9fb3d6);--gold:#eeb236;--gold2:#f4c454;
+--band:light-dark(#f4ede5,#211812);--line:light-dark(#e6dccf,#3a2b21);--card:light-dark(#ffffff,#1d1510)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:65ch}
+a{color:var(--blue2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{font-size:19px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.gold{background:var(--gold);color:#22160f}.btn.gold:hover{background:var(--gold2)}
+.btn.line{border-color:currentColor;color:inherit;background:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--esp);color:#f6efe6}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 21px "Zilla Slab",serif;flex:none}
+.logo img{width:46px;height:46px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{color:#e9dccd;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px;flex:none}
+nav a:hover{background:#ffffff14;color:#fff}
+header .btn{min-height:40px;padding:0 18px;flex:none}
+@media(max-width:820px){nav{display:none}header .wrap{justify-content:space-between}}
+
+/* hero */
+.hero{background:var(--esp);color:#f6efe6;padding:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(78vh,640px);padding-block:48px}
+.hero p.lead{color:#dccbb9;margin-bottom:.7em}
+.meet{display:flex;gap:16px;align-items:center;background:#ffffff10;border:1px solid #ffffff22;border-radius:18px;padding:14px 18px;margin:6px 0 18px;max-width:600px}
+.meet img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);flex:none}
+.meet b{display:block;color:#fff;font:700 19px "Zilla Slab",serif}.meet span{font-size:14.5px;color:#dccbb9;line-height:1.45;display:block}
+.presslinks{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;font-size:14.5px;color:#dccbb9}
+.presslinks a{color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:999px;padding:7px 14px}.presslinks a:hover{border-color:var(--gold2);color:var(--gold2)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px;color:#dccbb9;font-size:15px}
+.facts b{color:var(--gold2);font-weight:600}
+.art{width:100%;height:auto;max-height:580px;overflow:visible}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.art{max-height:340px}}
+
+/* workshops */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:32px}
+.ws{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ws .top{display:flex;gap:18px;align-items:center;padding:22px 24px;background:var(--blue);color:#fff}
+.date{flex:none;width:76px;text-align:center;background:#fff;color:var(--blue);border-radius:12px;padding:8px 0;line-height:1.1}
+.date b{display:block;font:700 34px "Zilla Slab",serif}
+.date span{font-size:13px;font-weight:600}
+.ws .top h3{margin:0;color:#fff}
+.ws .top p{margin:4px 0 0;color:#d7e6f6;font-size:15px}
+.ws .body{padding:22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:var(--band);border-radius:999px;padding:5px 12px;font-size:14px}
+.ws ul{margin:0;padding-left:20px}
+.ws .btn{align-self:flex-start;margin-top:auto}
+.note{font-size:13.5px;color:var(--soft)}
+.exp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;background:var(--blue);color:#fff;border-radius:24px;padding:clamp(24px,4vw,48px)}
+@media(max-width:820px){.exp{grid-template-columns:1fr}}
+.exp h2{color:#fff;margin-bottom:.2em}.exp .lead{color:#dbe8f6;margin:0}
+.kicker{color:var(--gold2);font-weight:600;margin:0 0 6px}
+.quote{font:600 italic 22px "Zilla Slab",serif;color:var(--gold2);margin:18px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.stats b{display:block;font:700 24px "Zilla Slab",serif}.stats span{font-size:14px;color:#dbe8f6}
+.who{background:#ffffff14;border-radius:18px;padding:22px}.who h3{font-size:20px;color:#fff}.who p{color:#dbe8f6}
+.who .booked div{background:#ffffff1f}.who .booked span{color:#dbe8f6}
+.booked{display:grid;gap:10px}.booked div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--band);border-radius:12px;padding:12px 16px}.booked span{color:var(--soft);font-size:15px}
+.private{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;background:var(--band);border-radius:18px;padding:26px 28px}
+@media(max-width:700px){.private{grid-template-columns:1fr}}
+.private h3{margin:0 0 6px}.private p{margin:0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;margin-top:34px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-4px);box-shadow:0 14px 30px #2a1a1222}
+.step .pic{display:grid;place-items:center;height:150px;background:var(--c);position:relative;overflow:hidden}
+.step .pic::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:2px dashed #ffffff40}
+.step svg{width:92px;height:92px;position:relative}
+.step .txt{padding:20px 22px 24px}
+.step h3{font-size:24px;margin-bottom:.3em}
+.step p{color:var(--soft);font-size:16px;margin:0}
+@media(prefers-reduced-motion:reduce){.step,.step:hover{transition:none;transform:none}}
+
+/* class */
+.class{background:var(--blue);color:#fff}
+.class .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.class .wrap{grid-template-columns:1fr}}
+.class p{color:#dbe8f6}.class a{color:#fff}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.badge{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:18px}
+.badge b{display:block;font:700 28px "Zilla Slab",serif;color:var(--gold2)}
+.badge span{font-size:15px;color:#dbe8f6}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;margin-top:30px}
+.vid{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/10;border-radius:14px;padding:14px;color:#fff;text-decoration:none;position:relative;overflow:hidden}
+.vid::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#ffffff22,transparent 60%)}
+.vid svg{position:absolute;top:50%;left:50%;width:54px;height:54px;transform:translate(-50%,-62%);transition:transform .2s}
+.vid:hover svg{transform:translate(-50%,-62%) scale(1.1)}
+.vid b{position:relative;font-size:15px}.vid span{position:relative;font-size:13px;opacity:.85}
+
+.press{background:var(--band)}
+.press .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:28px;align-items:stretch}
+.news{display:grid;gap:14px}
+.news a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.news a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(34,22,15,.12)}
+.news .src{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}
+.news b{display:block;font-family:"Zilla Slab",Georgia,serif;font-size:21px;line-height:1.25;margin:6px 0 4px}
+.news span{color:var(--soft);font-size:14.5px}
+.book{background:var(--esp);color:#f6efe6;border-radius:20px;padding:26px;display:flex;gap:22px;align-items:center}
+.cover{flex:none;width:120px;height:168px;border-radius:4px 10px 10px 4px;background:linear-gradient(160deg,#3b2619,#22160f);border-left:8px solid var(--gold);box-shadow:0 12px 26px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;padding:14px 12px;color:#f6efe6}
+.cover b{font-family:"Zilla Slab",Georgia,serif;font-size:19px;line-height:1.05;color:var(--gold)}
+.cover small{font-size:10px;opacity:.8;line-height:1.3}
+.book h3{font-family:"Zilla Slab",Georgia,serif;font-size:24px;margin:4px 0 8px;line-height:1.2}
+.book p{margin:0 0 14px;color:#e3d6c8;font-size:15px}
+.book .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.book .btn{display:inline-flex;width:auto;min-height:44px;padding:0 22px;border-radius:999px;border:0;font-size:15.5px}
+@media(max-width:860px){.press .grid{grid-template-columns:1fr}}
+@media(max-width:520px){.book{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.news a{transition:none}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px;margin-top:30px}
+.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#3b2619}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:13.5px;color:#fff;background:linear-gradient(transparent,rgba(20,12,8,.75))}
+.gal .big{grid-column:span 2;grid-row:span 2}.gal .wide{grid-column:span 2}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.clips figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#3b2619;aspect-ratio:16/9}
+.clips video{width:100%;height:100%;object-fit:cover;display:block}
+.clips figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(20,12,8,.75))}
+@media(max-width:700px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.gal .wide{grid-column:span 1}}
+
+/* about + press */
+.about{background:var(--band)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+.press{display:flex;flex-direction:column;gap:14px}
+.press a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.press a small{display:block;color:var(--soft);font-size:13.5px;margin-bottom:2px}
+.press a b{font-size:17px}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.ok{grid-column:1/-1;background:var(--band);border-radius:12px;padding:14px 16px;font-size:15px;display:none}
+.ok.on{display:block}
+.mail{font-size:20px;font-weight:600}
+
+/* list + footer */
+.list{background:var(--gold);color:#22160f;padding:44px 0}
+.list .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:820px){.list .wrap{grid-template-columns:1fr}}
+.list h2{font-size:clamp(26px,3.4vw,34px);margin:0}
+.list p{margin:6px 0 0}
+.list form{background:none;border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.list input{flex:1 1 220px;border-color:#22160f55;background:#fff;color:#22160f}
+.list .btn{background:var(--esp);color:#fff}
+.list p a{color:#22160f;font-weight:700;text-decoration-thickness:2px}
+footer a.ig{color:#fff;font-weight:700;font-size:15.5px}
+.list .ok{background:#ffffff66;color:#22160f}
+footer{background:var(--esp);color:#cdbcab;padding:40px 0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer a{color:#eebb48}
+.preview{font-size:12.5px;color:#a8968a;margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="SJSU Coffee Lab home">
+   <img src="logo.png" alt="" width="46" height="46">
+   SJSU Coffee Lab
+  </a>
+  <nav aria-label="Main">
+   <a href="#about">About</a>
+   <a href="#workshops">Workshops</a>
+   <a href="#class">The class</a>
+   <a href="#press">In the news</a>
+   <a href="#projects">Labs and projects</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn gold" href="#contact">Book a workshop</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" id="about">
+ <div class="wrap">
+  <div>
+   <p class="kicker">About the SJSU Coffee Lab</p>
+   <h1>Where chemistry meets your morning cup</h1>
+   <p class="lead">The SJSU Coffee Lab turns everyday coffee into a way to learn science, through the CHE 1 Design of Coffee course and hands-on workshops at San José State University.</p>
+   <div class="meet"><img src="liat.jpg" alt="Dr. Liat Rosenfeld" width="84" height="84"><div><b>Dr. Liat Rosenfeld</b><span>Professor of Chemical Engineering, San José State University. Leads the Coffee Lab and teaches CHE 1, Design of Coffee.</span></div></div>
+   <p class="lead">Beyond the class, the lab opens its doors to companies, employee groups and alumni through hands-on workshops, so anyone can experience coffee the way a scientist does.</p>
+   <div class="acts">
+    <a class="btn gold" href="#contact">Book a workshop for your group</a>
+    <a class="btn line" href="#workshops">See the workshop</a>
+   </div>
+   <div class="presslinks"><span>Featured in</span><a href="#press">KTVU</a><a href="#press">SJSU Newsroom</a><a href="#press">Dr. Rosenfeld's book</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 540 500" role="img" aria-label="Illustration of a gooseneck kettle pouring water into a pour-over dripper held on a lab stand, dripping coffee into a glass beaker on a digital scale, beside an Erlenmeyer flask, a caffeine molecule and coffee beans">
+<defs>
+<linearGradient id="cof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6337"/><stop offset="1" stop-color="#3a2216"/></linearGradient>
+<linearGradient id="gls" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff3a"/><stop offset=".45" stop-color="#ffffff0c"/><stop offset="1" stop-color="#ffffff30"/></linearGradient>
+<linearGradient id="stl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e4dc"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#c9c1b6"/></linearGradient>
+<clipPath id="bk"><path d="M206 262h148v122q0 16-16 16H222q-16 0-16-16z"/></clipPath>
+</defs>
+<polygon points="484.0,244.3 517.5,275.6 476.5,296.2" fill="#2f4b7c"/><polygon points="474.1,304.4 484.7,338.0 452.3,352.1" fill="#eeb236"/><polygon points="447.7,359.3 458.9,403.7 413.3,398.9" fill="#2f4b7c"/><polygon points="406.9,404.5 397.6,438.5 362.8,432.8" fill="#eeb236"/><polygon points="355.0,436.4 340.4,479.9 304.7,451.2" fill="#2f4b7c"/><polygon points="296.2,452.4 270.0,476.0 243.8,452.4" fill="#eeb236"/><polygon points="235.3,451.2 199.6,479.9 185.0,436.4" fill="#2f4b7c"/><polygon points="177.2,432.8 142.4,438.5 133.1,404.5" fill="#eeb236"/><polygon points="126.7,398.9 81.1,403.7 92.3,359.3" fill="#2f4b7c"/><polygon points="87.7,352.1 55.3,338.0 65.9,304.4" fill="#eeb236"/><polygon points="63.5,296.2 22.5,275.6 56.0,244.3" fill="#2f4b7c"/><polygon points="56.0,235.7 36.4,206.4 63.5,183.8" fill="#eeb236"/><polygon points="65.9,175.6 42.6,136.1 87.7,127.9" fill="#2f4b7c"/><polygon points="92.3,120.7 91.6,85.5 126.7,81.1" fill="#eeb236"/><polygon points="133.1,75.5 134.8,29.7 177.2,47.2" fill="#2f4b7c"/><polygon points="185.0,43.6 203.5,13.6 235.3,28.8" fill="#eeb236"/><polygon points="243.8,27.6 270.0,-10.0 296.2,27.6" fill="#2f4b7c"/><polygon points="304.7,28.8 336.5,13.6 355.0,43.6" fill="#eeb236"/><polygon points="362.8,47.2 405.2,29.7 406.9,75.5" fill="#2f4b7c"/><polygon points="413.3,81.1 448.4,85.5 447.7,120.7" fill="#eeb236"/><polygon points="452.3,127.9 497.4,136.1 474.1,175.6" fill="#2f4b7c"/><polygon points="476.5,183.8 503.6,206.4 484.0,235.7" fill="#eeb236"/>
+<circle cx="270" cy="240" r="206" fill="#eeb236"/>
+<circle cx="270" cy="240" r="192" fill="#2f4b7c"/>
+<!-- molecule -->
+<g stroke="#eeb236" stroke-width="3" fill="none" opacity=".9"><polygon points="167.3,130.0 150.0,140.0 132.7,130.0 132.7,110.0 150.0,100.0 167.3,110.0"/><polygon points="202.3,110.0 185.0,120.0 167.7,110.0 167.7,90.0 185.0,80.0 202.3,90.0"/></g>
+<g fill="#eeb236"><circle cx="150" cy="140" r="5"/><circle cx="202" cy="90" r="5"/><circle cx="133" cy="110" r="5"/></g>
+<!-- stand -->
+<rect x="60" y="430" width="400" height="16" rx="8" fill="#e9dccd"/>
+<rect x="146" y="70" width="12" height="362" rx="5" fill="url(#stl)"/>
+<circle cx="152" cy="70" r="8" fill="#e9dccd"/>
+<rect x="152" y="187" width="92" height="9" rx="4" fill="url(#stl)"/>
+<rect x="150" y="180" width="18" height="22" rx="4" fill="#cdbcab"/>
+<ellipse cx="280" cy="192" rx="44" ry="8" fill="none" stroke="url(#stl)" stroke-width="7"/>
+<!-- dripper -->
+<path d="M214 112h132l-42 70h-48z" fill="#ffffff"/>
+<path d="M214 112h132l-6 10H220z" fill="#eeb236"/>
+<g stroke="#e3dbd0" stroke-width="2.5"><path d="M245 126l20 50"/><path d="M280 126v50"/><path d="M315 126l-20 50"/></g>
+<path d="M250 182h60v8h-60z" fill="#f3ede6"/>
+<path d="M266 190h28l-4 8h-20z" fill="#e9e4dc"/>
+<ellipse cx="280" cy="113" rx="58" ry="5" fill="#5a3522"/>
+<!-- kettle -->
+<g transform="translate(-24,4)">
+<path d="M392 52h86q12 0 12 12v46q0 18-18 18h-74q-18 0-18-18V64q0-12 12-12z" fill="url(#stl)"/>
+<path d="M410 52q0-14 14-14h22q14 0 14 14z" fill="#e9e4dc"/><circle cx="435" cy="34" r="6" fill="#2a1a12"/>
+<path d="M490 66q28 4 26 30t-28 26" fill="none" stroke="#e9e4dc" stroke-width="9" stroke-linecap="round"/>
+<path d="M382 112q-30-4-44-34q-6-14-20-12" fill="none" stroke="url(#stl)" stroke-width="9" stroke-linecap="round"/>
+<rect x="380" y="86" width="110" height="8" fill="#eeb236"/>
+</g>
+<path d="M290 76q-10 12-10 36" fill="none" stroke="#d6dfee" stroke-width="3.5" stroke-linecap="round" opacity=".95"/>
+<!-- drips -->
+<path d="M280 202c-4 8-4 13 0 15 4-2 4-7 0-15z" fill="#9a6337"/>
+<path d="M280 228c-3 6-3 10 0 11 3-1 3-5 0-11z" fill="#9a6337"/>
+<!-- beaker -->
+<g clip-path="url(#bk)"><rect x="200" y="322" width="160" height="90" fill="url(#cof)"/><path d="M200 322q40 -6 80 0t80 0v6H200z" fill="#c48a52" opacity=".7"/></g>
+<path d="M206 262h148v122q0 16-16 16H222q-16 0-16-16z" fill="url(#gls)" stroke="#ffffff" stroke-width="4"/>
+<path d="M198 262h162" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M352 262q10 0 12-8" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g stroke="#ffffff" stroke-width="3"><path d="M318 290h24"/><path d="M328 312h14"/><path d="M318 334h24"/><path d="M328 356h14"/></g>
+<rect x="216" y="276" width="8" height="96" rx="4" fill="#ffffff40"/>
+<!-- scale -->
+<rect x="184" y="400" width="192" height="30" rx="8" fill="#1b1b22"/>
+<rect x="302" y="407" width="62" height="16" rx="3" fill="#0d2a12"/>
+<text x="333" y="420" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#7dff9a">250.0 g</text>
+<!-- flask -->
+<path d="M68 300h32v42l40 72q6 16-12 16H40q-18 0-12-16l40-72z" fill="url(#gls)" stroke="#ffffff" stroke-width="4"/>
+<path d="M54 380h60l16 30q5 12-8 12H46q-13 0-8-12z" fill="#eeb236"/>
+<circle cx="76" cy="398" r="5" fill="#ffffffaa"/><circle cx="94" cy="408" r="3.5" fill="#ffffffaa"/><circle cx="86" cy="388" r="2.5" fill="#ffffffaa"/>
+<path d="M64 300h40" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<!-- beans -->
+<g fill="#5a3522"><ellipse cx="412" cy="420" rx="15" ry="10" transform="rotate(-20 412 420)"/><ellipse cx="440" cy="424" rx="15" ry="10" transform="rotate(25 440 424)"/><ellipse cx="426" cy="406" rx="14" ry="9" transform="rotate(5 426 406)"/></g>
+<g stroke="#2a1a12" stroke-width="2.2" fill="none"><path d="M400 424q12-2 24-8"/><path d="M428 418q12 4 24 12"/><path d="M413 406q12 2 26 0"/></g>
+</svg>
+ </div>
+</section>
+
+<section id="workshops">
+ <div class="wrap">
+  <div class="exp">
+   <div>
+    <p class="kicker">SJSU Coffee Lab presents</p>
+    <h2>The Coffee Lab Experience</h2>
+    <p class="lead">A hands-on science and tasting experience for teams.</p>
+    <p class="quote">“Taste the difference. Understand the science.”</p>
+    <div class="stats"><div><b>2+ hours</b><span>Duration</span></div><div><b>12–24</b><span>People</span></div><div><b>All included</b><span>Equipment and beans</span></div></div>
+    <a class="btn gold" href="#contact">Book it for your team</a>
+   </div>
+   <div class="who">
+    <h3>Great for</h3>
+    <p>Company teams and offsites, employee resource groups, alumni chapters, campus groups and professional societies.</p>
+    <h3>Booked for 2027</h3>
+    <div class="booked"><div><b>SLAC Women's ERG</b><span>January</span></div><div><b>SJSU alumni</b><span>March</span></div></div>
+   </div>
+  </div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="class" id="class">
+ <div class="wrap">
+  <div>
+   <h2>The class: CHE 1, Design of Coffee</h2>
+   <p>The workshops grow out of a 4-unit San José State course that introduces how engineers approach and solve problems, through roasting and brewing coffee. No math required: students run lab experiments that test how design choices change the way coffee tastes.</p>
+   <p>The course uses Dr. Rosenfeld's textbook <a href="https://he.kendallhunt.com/product/grounds-learning-coffee-science-and-engineering">Grounds for Learning: Coffee Science and Engineering</a> (Kendall Hunt).</p>
+   <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn gold" href="https://catalog.sjsu.edu/preview_course_nopop.php?catoid=23&amp;coid=203417">See CHE 1 in the SJSU catalog</a><a class="btn line" href="#contact" data-pick="class">Ask about the class</a></div>
+  </div>
+  <div class="badges">
+   <div class="badge"><b>GE 5A + 5C</b><span>Physical science and lab (formerly B1 + B3)</span></div>
+   <div class="badge"><b>All majors</b><span>Open to every major, no prerequisites</span></div>
+   <div class="badge"><b>4 units</b><span>Lecture 3 hours and lab 3 hours a week</span></div>
+   <div class="badge"><b>No math</b><span>A non-mathematical intro to engineering</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="press" id="press">
+ <div class="wrap">
+  <h2>In the news</h2>
+  <p class="lead">The Coffee Lab in the media, and the book behind the class.</p>
+  <div class="grid">
+   <div class="news">
+    <a href="https://www.ktvu.com/news/san-jose-state-chemistry-course-brews-up-lessons-science-coffee" target="_blank" rel="noopener"><span class="src">KTVU Fox 2</span><b>San Jose State chemistry course brews up lessons in the science of coffee</b><span>TV news story and video from the Coffee Lab.</span></a>
+    <a href="https://blogs.sjsu.edu/newsroom/2025/brewing-coffee-extending-stem-across-the-sjsu-campus/" target="_blank" rel="noopener"><span class="src">SJSU Newsroom</span><b>Brewing Coffee: Extending STEM Across the SJSU Campus</b><span>How the Coffee Lab brings engineering to students of every major.</span></a>
+   </div>
+   <div class="book">
+    <div class="cover" aria-hidden="true"><b>Grounds for Learning</b><small>Coffee Science and Engineering<br>Dr. Liat Rosenfeld</small></div>
+    <div>
+     <p class="k">Dr. Rosenfeld's book</p>
+     <h3>Grounds for Learning: Coffee Science and Engineering</h3>
+     <p>By Dr. Liat Rosenfeld. The textbook for CHE 1, Design of Coffee, published by Kendall Hunt.</p>
+     <a class="btn gold" href="https://he.kendallhunt.com/product/grounds-learning-coffee-science-and-engineering" target="_blank" rel="noopener">See the book</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wrap">
+  <h2>Student video projects</h2>
+  <p class="lead">Selected projects where students explain a piece of coffee science in their own videos.</p>
+  <div class="vids" id="vids"></div>
+  <h2 style="margin-top:64px">In the lab</h2>
+  <p class="lead">A look inside the lab, from guided tastings to hands-on brewing. New photos and clips are added after every workshop.</p>
+  <div class="clips" aria-label="Short clips from the lab">
+   <figure><video src="v-4288.mp4" poster="v-4288.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Fresh beans in the roaster"></video><figcaption>Fresh beans in the roaster</figcaption></figure>
+   <figure><video src="v-4286.mp4" poster="v-4286.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Students at work"></video><figcaption>Students at work</figcaption></figure>
+   <figure><video src="v-4289.mp4" poster="v-4289.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Brewing at the bench"></video><figcaption>Brewing at the bench</figcaption></figure>
+   <figure><video src="v-4295.mp4" poster="v-4295.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Working through the data"></video><figcaption>Working through the data</figcaption></figure>
+  </div>
+  <div class="gal">
+   <figure class="big"><img style="object-position:center 75%" src="g-group.jpg" alt="Students in the Coffee Lab" loading="lazy"><figcaption>Students in the Coffee Lab</figcaption></figure>
+   <figure><img src="g-grind.jpg" alt="Hands-on roasting demo" loading="lazy"><figcaption>Hands-on roasting demo</figcaption></figure>
+   <figure><img src="g-beans.jpg" alt="Green vs. roasted beans" loading="lazy"><figcaption>Green vs. roasted beans</figcaption></figure>
+   <figure><img src="g-lab.jpg" alt="The SJSU Coffee Lab" loading="lazy"><figcaption>The SJSU Coffee Lab</figcaption></figure>
+   <figure><img src="g-wheel.jpg" alt="Tasting with the flavor wheel" loading="lazy"><figcaption>Tasting with the flavor wheel</figcaption></figure>
+   <figure class="wide"><img src="g-class.jpg" alt="A full lab session" loading="lazy"><figcaption>A full lab session</figcaption></figure>
+   <figure class="wide"><img src="g-lab2.jpg" alt="Brewing stations, ready to go" loading="lazy"><figcaption>Brewing stations, ready to go</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Book a workshop</h2>
+   <p>Tell us about your group and when you'd like to come. Dr. Rosenfeld will reply with available dates, details and pricing.</p>
+   <p class="mail">liat.rosenfeld@sjsu.edu</p>
+   <p><a href="mailto:liat.rosenfeld@sjsu.edu">Email Dr. Rosenfeld</a></p>
+  </div>
+  <form id="signup" novalidate>
+   <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+   <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+   <label>Organization<input id="f-org" name="org" autocomplete="organization"></label>
+   <label>Group size (12 to 24)<input id="f-size" name="size" type="number" min="1" max="24" value="12"></label>
+   <label class="full">Preferred dates (optional)<input id="f-dates" name="dates" placeholder="For example, a weekday afternoon in April"></label>
+   <label class="full">I'm asking about<select id="f-pick" name="pick"></select></label>
+   <label class="full">Message (optional)<textarea id="f-msg" name="msg"></textarea></label>
+   <button class="btn gold full" type="submit">Send booking request</button>
+   <div class="ok" id="ok" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<section class="list" aria-label="Mailing list">
+ <div class="wrap">
+  <div><h2>Stay in touch with the lab</h2><p>Occasional news about the lab and new workshop formats. No spam. You can also follow <a href="https://www.instagram.com/sjsucoffee.lab/" target="_blank" rel="noopener">@sjsucoffee.lab</a> on Instagram.</p></div>
+  <form id="listForm" novalidate>
+   <input id="l-email" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email">
+   <button class="btn" type="submit">Join the list</button>
+   <div class="ok" id="lok" role="status"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <img src="logo.png" alt="SJSU Coffee Lab logo" width="88" height="88" style="display:block;margin-bottom:12px"><div><b style="color:#fff">SJSU Coffee Lab</b><br>San José State University, San José, CA<br>liat.rosenfeld@sjsu.edu</div>
+  <div><a class="ig" href="https://www.instagram.com/sjsucoffee.lab/" target="_blank" rel="noopener">Follow @sjsucoffee.lab on Instagram</a><br><a href="#top">Back to top</a>
+  <div class="preview">© 2027 SJSU Coffee Lab</div></div>
+ </div>
+</footer>
+
+<script>
+{
+
+const icon={
+ taste:'<circle cx="28" cy="28" r="26" fill="#fff"/><path d="M15 22h23v8a11.5 11.5 0 0 1-23 0z" fill="#2f4b7c"/><path d="M38 25h3a4 4 0 0 1 0 8h-4" stroke="#2f4b7c" stroke-width="3" fill="none"/><path d="M22 17c-2-3 2-4 0-7M29 17c-2-3 2-4 0-7" stroke="#eeb236" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ measure:'<circle cx="28" cy="28" r="26" fill="#fff"/><path d="M23 11h10v13l8 16c1.5 3-1 5-4 5H19c-3 0-5.5-2-4-5l8-16z" fill="#2f4b7c"/><path d="M17.5 35h21l2.5 5c1 2.5-.5 4-3 4H18c-2.5 0-4-1.5-3-4z" fill="#eeb236"/><circle cx="25" cy="39" r="1.6" fill="#fff"/><circle cx="31" cy="37" r="1.2" fill="#fff"/>',
+ brew:'<circle cx="28" cy="28" r="26" fill="#fff"/><path d="M13 15h30l-10 14H23z" fill="#3b2619"/><path d="M13 15h30l-1.5 3h-27z" fill="#eeb236"/><path d="M28 31v5" stroke="#9a6337" stroke-width="3" stroke-linecap="round"/><rect x="18" y="38" width="20" height="8" rx="3" fill="#eeb236"/>'
+};
+const steps=[
+ ["brew","Brew","Experiment with grind, time, roast and filter, and see how each choice changes the cup."],
+ ["measure","Measure","Use real lab tools to turn flavor into numbers."],
+ ["taste","Taste","Score and compare every cup, then build your team's best brew in the Brew-Off."]
+];
+const tint={brew:"#3b2619",measure:"#eeb236",taste:"#2f4b7c"};
+document.getElementById("steps").innerHTML=steps.map(([k,h,p])=>`<div class="step"><div class="pic" style="--c:${tint[k]}"><svg viewBox="0 0 56 56" aria-hidden="true">${icon[k]}</svg></div><div class="txt"><h3>${h}</h3><p>${p}</p></div></div>`).join("");
+
+const vids=["mMmKWle_lX8","P_l2Enao4Ls","aSHhjcNAFe4","DAab03_YOsU","ZWORAGSS3Rk","1Nu5QaRsS00","SaL0N-CSm3Y","8RjzhHQdUvg","ahZNZLbAjgQ","eDhmAXmj3RQ","QLKLxZr026M","s1zLYD2si8c"];
+const tones=["#2f4b7c","#3b2619","#a8741a","#2a1a12","#1f4f86","#6b4630"];
+document.getElementById("vids").innerHTML=vids.map((id,i)=>`<a class="vid" style="background:${tones[i%tones.length]}" href="https://www.youtube.com/watch?v=${id}"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#ffffffe6"/><path d="M22 17l16 10-16 10z" fill="#2a1a12"/></svg><b>Student project ${i+1}</b><span>Watch on YouTube</span></a>`).join("");
+
+const opts=[["book","Booking a workshop for my group"],["class","The CHE 1 class"],["other","Something else"]];
+const sel=document.getElementById("f-pick");
+sel.innerHTML=opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join("");
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#contact"]');if(a)sel.value=a.dataset.pick||"book"});
+
+const f=document.getElementById("signup"),ok=document.getElementById("ok");
+f.addEventListener("submit",e=>{
+ e.preventDefault();
+ const n=f.querySelector("#f-name").value.trim(),m=f.querySelector("#f-email").value.trim();
+ ok.classList.add("on");
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent="Please add your name and a valid email.";return}
+ const sz=f.querySelector("#f-size").value,o=f.querySelector("#f-org").value.trim(),d=f.querySelector("#f-dates").value.trim(),pk=sel.options[sel.selectedIndex].text,msg=f.querySelector("#f-msg").value.trim();
+ const body=`Name: ${n}\nEmail: ${m}\nOrganization: ${o}\nGroup size: ${sz}\nPreferred dates: ${d}\nAsking about: ${pk}\n\n${msg}`;
+ location.href="mailto:liat.rosenfeld@sjsu.edu?subject="+encodeURIComponent("Coffee Lab request: "+(o||n))+"&body="+encodeURIComponent(body);
+ ok.textContent="Your email app should open with your request filled in. Just press Send. If nothing opens, email liat.rosenfeld@sjsu.edu.";
+});
+const lf=document.getElementById("listForm"),lok=document.getElementById("lok");
+lf.addEventListener("submit",e=>{
+ e.preventDefault();lok.classList.add("on");
+ const em=lf.querySelector("input").value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(em)){lok.textContent="Please enter a valid email.";return}
+ location.href="mailto:liat.rosenfeld@sjsu.edu?subject="+encodeURIComponent("Add me to the Coffee Lab mailing list")+"&body="+encodeURIComponent("Please add "+em+" to the SJSU Coffee Lab mailing list.");
+ lok.textContent="Your email app should open. Just press Send to join.";
+});
+}
+</script>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".clips video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true});</script>
+</body>
+</html>
